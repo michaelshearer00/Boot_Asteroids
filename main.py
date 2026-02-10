@@ -40,11 +40,16 @@ def main():
 
         updatable.update(dt)
 
-        for thing in asteroids:
-            if thing.collisions(player) == True:
+        for asteroid in asteroids:
+            if asteroid.collisions(player) == True:
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collisions(shot) == True:
+                    log_event("asteroid_shot")
+                    pygame.sprite.Sprite.kill(shot)
+                    pygame.sprite.Sprite.kill(asteroid)
 
         screen.fill("black")
 
